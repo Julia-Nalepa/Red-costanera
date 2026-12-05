@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red Costanera · Demo EFP</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="entry.css">
+<script defer src="language.js"></script>
+<script defer src="app.js"></script>
+<script defer src="locations.js"></script>
+<script defer src="route.js"></script>
+<script defer src="entry.js"></script>
+<header><a class="brand" href="#"><strong><span class="mark" aria-hidden="true">≋</span> Red Costanera</strong></a><button type="button" id="language" lang="en">English</button></header>
+<main>
+  <div id="entry">
+    <section class="entry-hero" aria-labelledby="entry-title">
+      <div class="entry-intro">
+        <h1 id="entry-title" tabindex="-1">Cabello para<br>la costa</h1>
+        <p>Red Costanera propone recoger cabello de peluquerías y barberías para explorar su uso en la limpieza de derrames de petróleo en el norte del Perú.</p>
+        <a class="entry-button" href="#pickup-app">Abrir el demo de recojo</a>
+      </div>
+      <figure class="entry-photo">
+        <div class="coast-frame"><img id="coast-photo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Vista_del_balneario_de_Lobitos%2C_Talara_-_Piura.jpg/960px-Vista_del_balneario_de_Lobitos%2C_Talara_-_Piura.jpg" width="960" height="640" alt="Vista de la costa de Lobitos, Perú"></div>
+        <figcaption>Lobitos, Piura · <a href="https://commons.wikimedia.org/wiki/File:Vista_del_balneario_de_Lobitos,_Talara_-_Piura.jpg">German Ato Zavala</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
+      </figure>
+      <div id="coast-fallback" hidden><p>Lobitos<br>Siches<br>Piedritas</p></div>
+    </section>
+    <section class="entry-impact" aria-labelledby="impact-title">
+      <h2 id="impact-title" class="scroll-reveal">¿Por qué importa?</h2>
+      <div class="scroll-reveal">
+        <p>En diciembre de 2024, un derrame contaminó al menos siete playas del norte del Perú. El informe de Engineering for People describe daños a los ecosistemas marinos, interrupciones en la pesca artesanal y una caída del turismo.</p>
+        <p>En Lobitos, Siches y Piedritas, el demo explora cómo organizar los recojos y pesar el material. El objetivo es saber cuánto cabello se podría reunir para futuras pruebas de materiales que retengan petróleo.</p>
+        <a href="https://www.ewb-uk.org/wp-content/uploads/2026/08/EfP-Design-Challenge-Brief-2627-EcoSwell.pdf#page=54">Leer el informe de EFP (pág. 54)</a>
+      </div>
+    </section>
+    <section class="entry-technology" aria-labelledby="technology-title">
+      <div class="technology-intro scroll-reveal">
+        <h2 id="technology-title">Cómo el cabello retiene petróleo</h2>
+        <div>
+          <p>El petróleo se adhiere a la superficie de las fibras. Este proceso se llama adsorción. Parte del líquido también queda atrapado en los espacios entre las fibras.</p>
+          <p>La cantidad retenida depende del tipo de petróleo, del diseño del material y de las condiciones de uso. En el ensayo con barreras de cabello, la flotabilidad y la captación de agua también fueron importantes.</p>
+          <a href="https://www.sciencedirect.com/science/article/pii/S0301479718308570">Ver el estudio de las barreras de cabello</a>
+        </div>
+      </div>
+      <div class="technology-gallery">
+        <figure class="technology-example">
+          <div class="technology-photo">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/5/58/Hair_mat_used_to_clean_oil_spill.jpg" alt="Uso de una manta de cabello para limpiar un derrame en San Francisco" width="2048" height="1536" loading="lazy" decoding="async">
+          </div>
+          <figcaption>
+            <h3>Mantas de cabello</h3>
+            <p>Las fibras se entrelazan en una manta plana que puede ponerse en contacto con una superficie contaminada y retirarse después.</p>
+            <a href="https://commons.wikimedia.org/wiki/File:Hair_mat_used_to_clean_oil_spill.jpg">Matticare</a> · San Francisco · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+          </figcaption>
+        </figure>
+        <figure class="technology-example">
+          <div class="technology-photo">
+            <img src="https://matteroftrust.org/wp-content/uploads/2013/01/booms-in-bay-060.jpg" alt="Barreras de fibra en bolsas de malla unidas a una línea con boyas" loading="lazy" decoding="async">
+          </div>
+          <figcaption>
+            <h3>Barreras de fibra</h3>
+            <p>Una funda de malla mantiene juntas las fibras. La barrera se puede colocar en contacto con el petróleo y retirar como una sola pieza.</p>
+            <a href="https://matteroftrust.org/gulf-spill-hair-booms-photos/">Matter of Trust</a> · Alabama, 2010
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="entry-journey" aria-labelledby="journey-title">
+      <div class="journey-heading">
+        <h2 id="journey-title">De la donación al centro</h2>
+        <div class="journey-live" aria-hidden="true">
+          <div class="journey-track"><div></div></div>
+          <div id="journey-current"></div>
+        </div>
+      </div>
+      <ol class="journey-stops">
+        <li class="scroll-reveal"><h3>Donar</h3><p>Una peluquería o una granja indica qué material tiene y dónde recogerlo.</p></li>
+        <li class="scroll-reveal"><h3>Recoger</h3><p>El conductor planifica su ruta desde Lobitos y pesa cada lote recogido.</p></li>
+        <li class="scroll-reveal"><h3>Recibir</h3><p>El centro confirma el peso recibido y lo guarda en el registro.</p></li>
+      </ol>
+    </section>
+    <section class="entry-estimate" aria-labelledby="estimate-title">
+      <div>
+        <h2 id="estimate-title" class="scroll-reveal">¿Cuánto petróleo puede retener?</h2>
+        <p id="estimate-note"></p>
+        <p>Los ensayos usan métodos distintos y no permiten comparar el rendimiento en un derrame real.</p>
+        <a id="estimate-source">Leer el estudio</a>
+      </div>
+      <div class="estimate-control">
+        <label>Tipo de fibra<select id="estimate-material">
+          <option value="human">Cabello humano</option>
+          <option value="sheep">Lana de oveja</option>
+          <option value="goat">Fibra de cabra</option>
+        </select></label>
+        <label for="hair-slider">Peso de fibra seca</label>
+        <output id="hair-amount" for="hair-slider" aria-live="off">10 kg</output>
+        <input id="hair-slider" type="range" min="0" max="50" step="1" value="10">
+        <div class="range-endpoints" aria-hidden="true"><span>0 kg</span><span>50 kg</span></div>
+        <p>Petróleo retenido (estimación)</p>
+        <output id="oil-amount" for="hair-slider">8,4 kg</output>
+      </div>
+    </section>
+    <section class="entry-impact collection-chart" aria-labelledby="chart-title">
+      <div>
+        <h2 id="chart-title" class="scroll-reveal">Lo que hemos recogido</h2>
+        <p>Totales históricos del demo en este navegador. Incluyen registros de ejemplo.</p>
+        <p id="chart-total" class="report-total"></p>
+      </div>
+      <div class="chart-data">
+        <div id="collection-pie" aria-hidden="true"></div>
+        <dl id="chart-legend"></dl>
+      </div>
+    </section>
+  </div>
+  <section id="role-picker" hidden aria-labelledby="role-title">
+    <h2 id="role-title" tabindex="-1">¿Cómo quieres usar el demo?</h2>
+    <div class="role-options">
+      <a href="#pickup-donor"><strong>Tengo una donación</strong><span>Solicita un recojo o consulta tu referencia.</span></a>
+      <a href="#pickup-driver"><strong>Soy conductor</strong><span>Programa recojos, planifica la ruta y registra el peso recogido.</span></a>
+      <a href="#pickup-centre"><strong>Trabajo en el centro de recepción</strong><span>Revisa el registro y confirma el peso recibido.</span></a>
+    </div>
+  </section>
+  <div id="pickup-app" hidden>
+  <div class="intro">
+    <a class="change-role" href="#pickup-app">Cambiar de rol</a>
+    <h2 id="app-title" tabindex="-1">Recolección Costanera</h2>
+    <p>Coordina la recolección de cabello y lana para el proyecto de limpieza de derrames de petróleo.</p>
+  </div>
+  <nav id="role-navigation" aria-label="Vistas del demo">
+    <button type="button" data-view="request" aria-pressed="true">Solicitar recojo</button>
+    <button type="button" data-view="team" aria-pressed="false"><span id="team-view-label">Panel del equipo</span></button>
+    <button type="button" data-view="report" aria-pressed="false">Totales de recolección</button>
+  </nav>
+  <div class="layout">
+    <section id="request">
+      <h2>Avisa que tienes un saco listo</h2>
+      <p>Para peluquerías, barberías y granjas que esquilan ovejas o cabras. Usa datos ficticios en este demo.</p>
+      <form id="pickup">
+        <button type="button" id="reuse" hidden>Usar datos anteriores</button>
+        <div class="fields">
+          <label>Nombre del establecimiento<input name="name" required maxlength="100"></label>
+          <label>Localidad<select name="area" required><option value="">Elige una localidad</option></select></label>
+          <label>Material<select name="material" required><option value="">Elige un material</option><option>Cabello de peluquería o barbería</option><option>Lana de oveja</option><option>Fibra de cabra</option></select></label>
+          <label>Sacos listos<input name="bags" type="number" min="1" max="999" required></label>
+          <div class="location-lookup">
+            <label>Dirección del punto de recojo<input id="location-search" name="address" required autocomplete="off" maxlength="180" aria-describedby="location-help" aria-controls="location-results"></label>
+            <p id="location-help">Busca una referencia pública o un donante ficticio. También puedes escribir la dirección manualmente.</p>
+            <p id="location-status" role="status"></p>
+            <ul id="location-results" hidden></ul>
+          </div>
+          <label>Contacto de ejemplo<input name="contact" required maxlength="100" placeholder="Nombre o teléfono ficticio"></label>
+        </div>
+        <button class="primary">Registrar solicitud</button>
+      </form>
+      <h3 class="subheading">Consultar mi recojo</h3>
+      <form id="tracking" class="inline">
+        <label>Referencia<input name="reference" required placeholder="RC-…"></label>
+        <button class="primary">Consultar</button>
+      </form>
+      <p id="tracking-result" role="status"></p>
+    </section>
+    <section id="team" hidden>
+      <h2>Solicitudes de recojo</h2>
+      <div class="choices" id="pickup-states" role="group" aria-label="Estado del recojo">
+        <button type="button" data-state="pending" aria-pressed="true">Por programar</button>
+        <button type="button" data-state="scheduled" aria-pressed="false">Programados</button>
+        <button type="button" data-state="collected" aria-pressed="false">Recogidos</button>
+      </div>
+      <p id="totals"></p>
+      <label class="filter">Filtrar por localidad<select id="filter"><option value="">Todas las localidades</option></select></label>
+      <label class="filter" id="day-filter" hidden>Día de recojo<input id="pickup-day" type="date"></label>
+      <div id="queue"></div>
+    </section>
+    <section id="report" hidden>
+      <h2>Material recogido</h2>
+      <label class="filter">Periodo
+        <select id="period">
+          <option value="all">Todo el historial</option>
+          <option value="7">Últimos 7 días</option>
+          <option value="30">Últimos 30 días</option>
+          <option value="365">Últimos 365 días</option>
+        </select>
+      </label>
+      <p id="report-total" class="report-total"></p>
+      <p>Incluye registros del demo.</p>
+      <h3 class="subheading">Por material</h3>
+      <dl id="materials"></dl>
+      <h3 class="subheading">Por localidad</h3>
+      <dl id="area-totals"></dl>
+    </section>
+    <aside aria-labelledby="coverage">
+      <div id="pickup-map-instructions" hidden>
+        <h2>Elige un punto de recojo</h2>
+        <p>Selecciona una localidad y toca un pin para usar ese punto en tu solicitud.</p>
+      </div>
+      <h2 id="coverage">Corredor Costanera</h2>
+      <div id="areas" role="group" aria-label="Vistas del mapa"></div>
+      <label class="filter">Lugares del directorio<select id="map-location"><option value="">Elige un lugar</option></select></label>
+      <p id="map-location-status" role="status"></p>
+      <button id="use-map-location" type="button" hidden>Usar en la solicitud</button>
+      <div id="town-map" hidden>
+        <div id="town-pins" role="group" aria-label="Pines del directorio"></div>
+        <p id="pin-key"></p>
+      </div>
+      <iframe id="map" title="Mapa del corredor Costanera" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <a id="map-link" href="https://www.openstreetmap.org/" target="_blank" rel="noopener">Abrir en OpenStreetMap</a>
+      <div id="driver-route">
+      <h3>Ruta desde Lobitos</h3>
+      <p>Usa los recojos programados para el día elegido. La ruta conecta los centros de las localidades.</p>
+      <form id="route-form" class="inline">
+        <label>Día de recojo<input id="route-day" type="date" required></label>
+        <button class="primary">Calcular ruta</button>
+      </form>
+      <p id="route-result" role="status"></p>
+      <canvas id="route-preview" width="500" height="400" hidden></canvas>
+      <a id="directions" target="_blank" rel="noopener" hidden>Abrir indicaciones</a>
+      </div>
+      <h3>Almacenamiento previsto</h3>
+      <p>Lobitos · ubicación pendiente</p>
+    </aside>
+  </div>
+  <p id="notice" role="status"></p>
+  <footer>Los registros del demo se guardan en este navegador.</footer>
+  </div>
+</main>
+</html>
